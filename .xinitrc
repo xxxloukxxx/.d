@@ -6,7 +6,7 @@ xrandr --output HDMI-1 --mode 1920x1080 --pos 0x0 --rotate normal --output DP-1 
 
 hsetroot -solid black
 
-feh ~/.w/flower3.jpg --bg-fill
+feh ~/.w/tree.png --bg-fill
 
 start() {
 	if ! pgrep -f $1; then
