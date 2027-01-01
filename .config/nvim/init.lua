@@ -19,7 +19,7 @@ vim.o.winborder = "single"
 vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.laststatus = 3
-vim.o.statusline = "[%{toupper(mode())}] %f %m%r%=%y  %p%%  %l:%c"
+vim.o.statusline = "[%{toupper(mode())}] %f %m%r%=%y  %p%%  %l:%c "
 
 -- Indentation
 vim.o.expandtab = false
@@ -30,7 +30,7 @@ vim.o.smarttab = true
 -- Recherche et édition
 vim.o.ignorecase = true
 vim.o.smartcase = true
-vim.o.inccommand = "split"
+vim.o.inccommand = "nosplit"
 vim.o.undofile = true
 vim.o.confirm = true
 vim.o.swapfile = false
