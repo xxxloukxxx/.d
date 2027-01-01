@@ -66,6 +66,7 @@ vim.pack.add({
 	"https://github.com/mg979/vim-visual-multi",
 	"https://github.com/lambdalisue/vim-suda",
 	"https://github.com/folke/tokyonight.nvim",
+	"https://github.com/nvim-mini/mini.nvim",
 })
 
 require("tokyonight").setup({ style = "night" })
@@ -74,8 +75,10 @@ vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE", fg = "#c0caf5" })
 
 require("oil").setup({ view_options = { show_hidden = true } })
 
+require("mini.surround").setup()
+
 -- LSP
-vim.lsp.config("lua_ls", {
+vim.lsp.config['lua_ls'] = {
 	settings = {
 		Lua = {
 			runtime = { version = "LuaJIT" },
@@ -86,9 +89,19 @@ vim.lsp.config("lua_ls", {
 			},
 		},
 	},
-})
+}
 
-vim.lsp.config["texlab"] = {}
+vim.lsp.config['texlab'] = {
+	settings = {
+		texlab = {
+			latexFormatter = 'latexindent',
+			latexindent = {
+				modifyLineBreaks = true,
+			},
+		},
+	},
+}
+
 vim.lsp.config["clangd"] = {}
 vim.lsp.config["pyright"] = {}
 vim.lsp.config["ruff"] = {}
