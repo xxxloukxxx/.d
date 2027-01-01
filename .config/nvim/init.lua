@@ -62,11 +62,10 @@ vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/ibhagwan/fzf-lua",
 	"https://github.com/lervag/vimtex",
-	"https://github.com/folke/tokyonight.nvim",
 	"https://github.com/stevearc/oil.nvim",
-	"https://github.com/mbbill/undotree",
 	"https://github.com/mg979/vim-visual-multi",
 	"https://github.com/lambdalisue/vim-suda",
+	"https://github.com/folke/tokyonight.nvim",
 })
 
 require("tokyonight").setup({ style = "night" })
