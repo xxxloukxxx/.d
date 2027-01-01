@@ -1,59 +1,51 @@
 {
   "plugins": {
-    "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
-      "src": "https://github.com/stevearc/conform.nvim"
-    },
     "fzf-lua": {
-      "rev": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
+      "rev": "9ca4fe84a8edebf498043fedff653079403d8e26",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
-    "marks.nvim": {
-      "rev": "f353e8c08c50f39e99a9ed474172df7eddd89b72",
-      "src": "https://github.com/chentoast/marks.nvim"
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "mini.nvim": {
-      "rev": "39334e0f4dec24ef159945067e222318392a65c5",
-      "src": "https://github.com/nvim-mini/mini.nvim"
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "nui.nvim": {
-      "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
+      "rev": "a2ef3bb6d871dc920af900fd653b8338f3339920",
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
-    "oil.nvim": {
-      "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
-      "src": "https://github.com/stevearc/oil.nvim"
+    "nvim-lspconfig": {
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
+      "src": "https://github.com/neovim/nvim-lspconfig"
     },
-    "oxocarbon.nvim": {
-      "rev": "cd6523a0836d6e8ee823d343149fd06c7b71fdde",
-      "src": "https://github.com/nyoom-engineering/oxocarbon.nvim"
+    "oil.nvim": {
+      "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
+      "src": "https://github.com/stevearc/oil.nvim"
     },
     "sudo.nvim": {
       "rev": "573d71741c7428139d0deecd02dfa264ec499ed9",
       "src": "https://github.com/denialofsandwich/sudo.nvim"
     },
     "tokyonight.nvim": {
-      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "rev": "590951094a8f0b422b17c45788500fd719de86aa",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "undotree": {
-      "rev": "6fa6b57cda8459e1e4b2ca34df702f55242f4e4d",
+      "rev": "30e9705897f3c4a58a883f5350eaa6c36179d7ac",
       "src": "https://github.com/mbbill/undotree"
     },
-    "vague.nvim": {
-      "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
-      "src": "https://github.com/vague-theme/vague.nvim"
-    },
-    "vim-cool": {
-      "rev": "9ea940c0d537e55de0de4c0298c04b976960fb12",
-      "src": "https://github.com/romainl/vim-cool"
+    "vim-suda": {
+      "rev": "c492741b4679b3cdd4d9e34138209784e061d916",
+      "src": "https://github.com/lambdalisue/vim-suda"
     },
     "vim-visual-multi": {
-      "rev": "a6975e7c1ee157615bbc80fc25e4392f71c344d4",
+      "rev": "d8e526ddda854aae182f6c8a0bb99a5658ec2e12",
       "src": "https://github.com/mg979/vim-visual-multi"
     },
     "vimtex": {
-      "rev": "8787e6d030e9aee63dbe8b445862358a93b421bb",
+      "rev": "f82ac76e7e5c84db98f0530b2d95bfe47e71d37b",
       "src": "https://github.com/lervag/vimtex"
     }
   }
