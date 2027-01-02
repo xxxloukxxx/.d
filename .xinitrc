@@ -16,11 +16,10 @@ start() {
 
 # start picom --backend glx --vsync
 # start fastcompmgr
+start vesktop
 start dunst
 start dwmblocks
-start vesktop -m
 
-# sleep 1 && exec nwm
 sleep 1 && exec dwm
 
 # vim: set ft=bash :
