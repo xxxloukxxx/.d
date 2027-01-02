@@ -33,15 +33,18 @@ set smartcase
 set showcmd
 set showmatch
 set hlsearch
+set nomore
 set timeoutlen=500
 set history=5000
 " set wildignore=*.docx,*.jpg,*.png,*.gif,*.pdf,*.pyc,*.exe,*.flv,*.img,*.xlsx
 " set clipboard=unnamedplus
+
 if has('clipboard') && exists('$DISPLAY')
   set clipboard=unnamedplus
 else
   set clipboard=autoselectplus
 endif
+
 set shortmess+=I
 set nofoldenable
 if !isdirectory($HOME."/.vim")
@@ -56,6 +59,7 @@ set listchars=tab:..,trail:_,extends:>,precedes:<,nbsp:~
 set showbreak=\\
 set list
 set autochdir
+set signcolumn=yes
 set background=dark
 " }}}
 
@@ -63,7 +67,7 @@ set background=dark
 augroup filetype_vim
   autocmd!
   autocmd FileType vim setlocal foldmethod=marker
-augroup END
+augroup end
 
 autocmd FileType help nnoremap <buffer> <CR> <C-]>
 autocmd FileType help nnoremap <buffer> <BS> <C-T>
@@ -72,7 +76,12 @@ augroup numbertoggle
   autocmd!
   autocmd BufEnter,FocusGained,InsertLeave,WinEnter * if &nu && mode() != "i" | set rnu   | endif
   autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu                  | set nornu | endif
-augroup END
+augroup end
+
+augroup Tex
+  autocmd!
+  " autocmd FileType tex,cls autocmd BufWritePre <buffer> silent Neoformat
+augroup end
 
 autocmd BufWinLeave *.* mkview
 autocmd BufWinEnter *.* silent loadview
@@ -85,6 +94,7 @@ nnoremap dd      "_dd
 nnoremap d       "_d
 nnoremap c       "_c
 nnoremap <del>   "_x
+vnoremap <del>   "_x
 inoremap jk      <esc>
 inoremap JK      <esc>
 nnoremap <SPACE> <Nop>
@@ -99,15 +109,15 @@ nnoremap <silent> <leader>n          :bn<cr>
 nnoremap <silent> <leader>w          :w!<CR>
 nnoremap <silent> <leader>q          :q<CR>
 nnoremap <silent> <leader><ESC><ESC> :qa!<CR>
-nnoremap <silent> <leader>m          :w<cr>:make<cr>
+nnoremap <silent> <leader>m          :w<cr>:!make<cr>
 nnoremap <silent> <leader>x          :bd!<cr>
 nnoremap <silent> <leader>c          :close<CR>
 nnoremap <silent> <leader>t          :bot term<CR><C-W>N:res 10<cr>i
 tnoremap <silent> <C-q>              <C-\><C-n>
 nnoremap <silent> <C-l>              :nohlsearch<CR>
 
-nnoremap <silent> <leader>v          :aboveleft<CR>:vs<CR><C-W><C-W>:enew<cr>
-nnoremap <silent> <leader>h          :botrigh<CR>:split<CR><C-W><C-W>:enew<cr>
+nnoremap <silent> <leader>v          :aboveleft<CR>:vs<CR><C-W><C-W>
+nnoremap <silent> <leader>h          :botrigh<CR>:split<CR><C-W><C-W>
 nnoremap <silent> <leader>z          :set wrap!<CR>
 
 """ Move lines
@@ -149,7 +159,7 @@ nnoremap <silent> <localleader>u     :source $MYVIMRC<CR>
 nnoremap <leader>s                   :%s/
 nnoremap <leader>r                   :%s/<C-r><C-w>//g<Left><Left>
 nnoremap <leader>g                   :g/<C-r><C-w>/
-nnoremap <silent> <leader><leader>o  :!nopen <C-r><C-f><CR>
+" nnoremap <silent> <leader><leader>o  :!nopen <C-r><C-f><CR>
 nnoremap <silent> <leader>af         :Autoformat<CR>
 nnoremap <silent> <leader>f          :Neoformat<CR>
 
@@ -158,7 +168,7 @@ nnoremap <silent> <leader><leader>f  :Files<CR>
 nnoremap <silent> <leader><leader>m  :FZFMru<cr>
 nnoremap <silent> <leader><leader>n  :History:<cr>
 nnoremap <silent> <leader><leader>l  :Lines<cr>
-nnoremap <silent> <leader><leader>j  :Marks<cr>
+" nnoremap <silent> <leader><leader>j  :Marks<cr>
 nnoremap <silent> <leader><leader>u  :UndotreeToggle<cr>
 " }}}
 
@@ -171,15 +181,13 @@ autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)')) | 
 
 call plug#begin()
 Plug 'romainl/vim-cool'
-Plug 'vim-scripts/YankRing.vim'
 Plug 'arecarn/crunch.vim'
 Plug 'arecarn/vim-selection'
 Plug 'chrisbra/csv.vim'
 Plug 'itchyny/lightline.vim'
-Plug 'junegunn/limelight.vim'
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
-Plug 'lervag/vimtex'
+Plug 'lervag/vimtex', { 'tag': 'v2.15' }
 Plug 'mbbill/undotree'
 Plug 'mg979/vim-visual-multi', { 'branch': 'master' }
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
@@ -210,8 +218,6 @@ set termguicolors
 
 try
   colorscheme sorbet
-" colorscheme wildcharm
-" colorscheme stark-contrast
 catch
   colorscheme desert
 endtr
@@ -228,7 +234,6 @@ let g:lightline = {
       \    'left': [['mode', 'paste' ], ['readonly', 'filename', 'modified']],
       \    'right': [['lineinfo'], ['percent'], ['filetype']]
       \  },
-      \  'colorscheme' : 'powerline',
       \ }
 " }}}
 
@@ -250,10 +255,10 @@ let g:coc_global_extensions = [
 if !empty(glob('~/.vim/plugged/coc.nvim'))
   call coc#config('colors.enable' , 'true')
   call coc#config('inlayHint.enable' , 'false')
+  call coc#config('markdownlint.config.MD013' , v:false)
 endif
 
 inoremap <silent><expr> <TAB>  coc#pum#visible()?coc#pum#next(1):CheckBackspace()?"\<Tab>":coc#refresh()
-
 inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
 
 " Make <CR> to accept selected completion item or notify coc.nvim to format
@@ -274,7 +279,7 @@ endif
 " Highlight the symbol and its references when holding the cursor
 autocmd CursorHold * silent call CocActionAsync('highlight')
 " }}}
-
+"
 """ Config for fzf.vim {{{
 let g:fzf_vim = {}
 let g:fzf_vim.preview_window = ['right,50%', 'ctrl-/']
@@ -311,16 +316,24 @@ let g:vimtex_compiler_latexmk_engines = {
       \}
 
 let g:vimtex_view_general_viewer = 'zathura'
-
+let g:vimtex_quickfix_open_on_warning = 0
+let g:vimtex_quickfix_mode = 0
 " }}}
 
-""" Config for Yankring {{{
-let g:yankring_window_use_horiz = 1
-let g:yankring_window_use_bottom = 1
-let g:yankring_window_height = 16
-let g:yankring_history_file = '.yankring-history'
-nnoremap <silent> <leader>p :YRShow<CR>
-" }}}
+
+""" Config for Neoformat {{{
+" let g:neoformat_tex_latexindent = {
+"       \ 'exe': 'latexindent',
+"       \ 'args': ['-m'],
+"       \ 'stdin': 1,
+"       \ }
+
+" let g:neoformat_enabled_tex = ['latexindent']
+""" }}}
+
+
+""" Config for ... {{{
+""" }}}
 
 " }}}
 

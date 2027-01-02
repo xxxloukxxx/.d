@@ -13,16 +13,17 @@ all : sudoers apt-testing pack greetd bin zsh dotfiles suckless
 @pack:
   sudo apt-get -y -qq update && sudo apt-get -y -qq full-upgrade
   sudo apt-get -y -qq install \
-    build-essential meson cmake ninja-build gcc clang-format \
+    build-essential meson cmake ninja-build gcc clang-format tcc \
     libreadline-dev libx11-dev libxinerama-dev libxft-dev libxrandr-dev libxcb-util-dev libcrypt-dev \
     fonts-agave fonts-hack fonts-hack-otf fonts-hack-ttf fonts-hack-web \
-    vim vim-gtk3 git nnn sudo locales-all curl wget fzf tmux silversearcher-ag universal-ctags npm \
+    git nnn sudo locales-all curl wget fzf tmux silversearcher-ag universal-ctags npm \
     xinit xorg xdotool numlockx x11-utils arandr greetd dunst pavucontrol pulseaudio pulseaudio-utils \
     trash-cli picom firefox-esr rsync just moc zsh zsh-autosuggestions zsh-syntax-highlighting
+  sudo apt-get -y -qq -t testing install neovim vim vim-gtk3
 
 @greetd:
   if ! grep -q startx /etc/greetd/config.toml; then \
-    sudo patch -F 3 -c -u -s -u /etc/greetd/config.toml < .diff/greetd-patch.diff; \
+    sudo patch -F 3 -c -l -s -u /etc/greetd/config.toml < .diff/greetd-patch.diff; \
   fi
 
 @bin:
@@ -32,7 +33,7 @@ all : sudoers apt-testing pack greetd bin zsh dotfiles suckless
   [ "$(getent passwd cedric | cut -d: -f7)" = "/usr/bin/zsh" ] || sudo chsh -s /usr/bin/zsh cedric
 
 @dotfiles:
-  rsync -aqh .xinitrc .vimrc .zshrc .gitconfig .config .moc ~/
+  rsync -aqh .xinitrc .zshrc .gitconfig .config .moc ~/
   chmod 644 ~/.moc/config
 
 @suckless:
@@ -43,7 +44,7 @@ all : sudoers apt-testing pack greetd bin zsh dotfiles suckless
   done
 
 @get-dotfiles:
-  rsync -aqh ~/.xinitrc ~/.vimrc ~/.zshrc ~/.gitconfig ~/.moc ./
+  rsync -aqh ~/.xinitrc ~/.zshrc ~/.gitconfig ~/.moc ./
   mkdir -p ./.config
   rsync -aqh ~/.config/dunst ~/.config/nvim ./.config/
 

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+cd /home/cedric/Documents/Boulot/geogebra/geogebra
+
+./geogebra
