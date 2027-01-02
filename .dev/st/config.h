@@ -5,7 +5,7 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-// static char* font   = "hack:size=13";
+// static char* font = "hack:size=13";
 static char* font   = "agave:size=15";
 static int borderpx = 0;
 
@@ -102,33 +102,18 @@ float alpha = 1;
 static const char* colorname[] = {
     /* 8 normal colors */
     // "#161821", "#bb3c3c", "#3cbb3c", "#bbbb3c", "#3c3cbb", "#bb3cbb", "#3cbbbb", "#bbbbbb",
-    "#000000",
-    "#ea6c73",
-    "#91B362",
-    "#f9af4f",
-    "#53bdfa",
-    "#fae994",
-    "#90e1c6",
-    "#c7c7c7",
+    "#000000", "#ea6c73", "#91B362", "#f9af4f", "#53bdfa", "#fae994", "#90e1c6", "#c7c7c7",
 
     /* 8 bright colors */
     // "#5c5c5c", "#ff5c5c", "#5cff5c", "#ffff5c", "#5c5cff", "#ff5cff", "#5cffff", "#ffffff",
-    "#666666",
-    "#f07178",
-    "#c2d94c",
-    "#ffb454",
-    "#59c2ff",
-    "#ffee99",
-    "#95e6cb",
-    "#ffffff",
+    "#666666", "#f07178", "#c2d94c", "#ffb454", "#59c2ff", "#ffee99", "#95e6cb", "#ffffff",
 
     [255] = 0,
 
     /* more colors can be added after 255 to use with DefaultXX */
-    "#cccccc",
-    "#555555", /*  */
-    "#bbbbbb", /* default foreground colour */
-    "#000000", /* default background colour */
+    "#cccccc", "#555555", /*  */
+    "#bbbbbb",            /* default foreground colour */
+    "#000000",            /* default background colour */
 };
 
 
